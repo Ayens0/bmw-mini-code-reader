@@ -1,58 +1,44 @@
-# BMW / MINI 车辆配置代码查询
+# VO-配置查询
 
-一款可以离线查询车辆配置文件代码的查询工具。全部页面、样式、脚本和数据内置于 `index.html`，无需安装依赖、运行服务器或登录账号。
+[简体中文](README.md) | [English](README.en.md)
 
-## 使用方法
+一款 Windows 64 位离线车辆配置代码查询 APP。支持在程序内切换简体中文和英文，无需安装 Python、无需登录。
 
-1. 下载并解压项目。
-2. 在电脑上双击 `index.html`，使用 Edge、Chrome 等浏览器打开。
-3. 手机软件的文件预览可能不执行 JavaScript。若页面能打开但无法搜索，请使用支持本地 HTML 和 JavaScript 的浏览器，或改用电脑浏览器。
+## 下载与使用
 
-## 功能
+[下载 Windows 桌面版 ZIP](https://github.com/Ayens0/bmw-mini-code-reader/raw/refs/heads/main/VO-CodeLookup-Windows-x64.zip)
 
-- BMW 与 MINI 清单切换。
-- 三位代码搜索，例如 `205`、`249`、`2TB`。
-- 完整代码搜索，例如 `S205A`，字母不区分大小写。
-- 中文装备名称及关键词搜索。
-- 精确代码优先、同码多项说明、分页阅览。
-- 复制代码与说明。
-- `/` 聚焦搜索，`Esc` 清空搜索。
-- 适配电脑和手机屏幕。
+1. 下载并解压 ZIP。
+2. 双击 `VO-配置查询.exe`；英文默认入口为 `VO-配置查询_English.exe`。
+3. 使用底部“简体中文 / English”下拉框切换语言。
+4. 输入三位代码、完整 VO 代码或说明关键词；同一代码的不同解释直接列在结果中。单击记录可查看完整说明，支持复制。
+5. APP 内的“GitHub 项目”按钮可打开本仓库。只有主动点击此按钮才会打开浏览器；代码查询本身完全离线。
 
-## 数据来源与对应关系
+本项目为 Windows 桌面程序，不能在手机上直接运行。两个 EXE 仅默认语言不同，任意一个都可以切换语言，也可以单独发送给朋友使用。
 
-数据来源于公开网站收录的英文代码，并进行了翻译和校准，可能存在翻译偏差的情况。
+## 功能与资料
 
-| 入口 | 项目数据文件 | 原始清单 | 记录数 |
-| --- | --- | --- | ---: |
-| BMW（宝马） | `bmw.txt` | VCM车辆配置订单FA-VO代码.txt | 3,287 |
-| MINI | `mini.txt` | BMW_Mini_车辆配置代码.txt | 2,800 |
+- 不区分品牌的统一代码查询，3,736 个不同三位代码，6,388 条中文说明。
+- 同码不同说明保留；搜索 `S205A` 和 `205` 均定位至三位代码。
+- 简体中文 / English 界面及说明切换；切换时保留搜索词。
+- 分页、完整说明预览、多选复制、Ctrl+F 搜索、Esc 清空。
+- 所有条目的资料标记统一显示为“参考资料 / Reference”。该标记不代表全部条目已经原厂认证或人工核验。
 
-入口归属按项目所有者指定设置。相同代码的不同说明分别保留，不据此推断每个条目适用于所有对应品牌车型。
+资料来源于公开网站收录的英文代码，经过翻译和校准，可能存在翻译偏差。英文优先使用对应原文，63 条补充说明采用机器翻译；内部数据保留来源和翻译记录。同一代码的说明可能涉及不同车型或年份，请结合原始资料核对。
 
-## 修改数据与重新生成
+## Windows 安全提示
 
-编辑 `bmw.txt` 或 `mini.txt`。每行使用“三位代码或完整代码 + 空格 + 说明”。
+当前 EXE **没有数字签名**。从互联网下载后，Windows SmartScreen 可能提示“Windows 已保护你的电脑”或“无法识别的应用”；Windows 11 的 Smart App Control 或单位设备策略也可能阻止运行。上传 GitHub、打包为 ZIP 或提供校验值均不能保证消除这些提示。
 
-安装 Python 3 后，在项目目录运行：
+请核对项目地址和 `SHA256.txt` 中的文件哈希。校验值只用于核对文件完整性，不是数字签名，也不是安全认证。不建议关闭 Windows 安全防护。本程序不请求管理员权限，不需要访问车辆或修改车辆配置。
 
-```sh
-python build.py
-```
+[Microsoft：SmartScreen 与应用信誉](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
-命令会根据 `template.html` 和数据文件生成根目录的 `index.html`。之后重新发送更新后的 `index.html` 即可；旧副本不会自动更新。
+## 源码与构建
 
-## 项目结构
+`app.py` 为界面与查询逻辑；`library.json` 为中英文资料库。安装 Python 3 和 `requirements-build.txt` 中的构建依赖后，在 Windows 项目目录运行 `python build.py`。生成文件位于 `dist/`。
 
-```text
-index.html          可直接使用和分享的完整离线网页
-template.html   页面模板、样式及交互脚本
-bmw.txt        BMW 数据
-mini.txt       MINI 数据
-build.py            无第三方依赖的生成脚本
-```
-
-此仓库仅用于保存及分享项目，不包含 GitHub Pages 配置或自动发布工作流。
+`python app.py --self-test` 检查数据与查询逻辑；`python app.py --ui-self-test` 检查标题、资料标记、语言切换和搜索词保留。程序源码运行可用 `python app.py --english` 默认英文。
 
 ## 免责声明
 
