@@ -6,15 +6,13 @@ An offline vehicle configuration code lookup APP for 64-bit Windows. Switch betw
 
 ## Download and use
 
-[Download the Windows desktop ZIP](https://github.com/Ayens0/bmw-mini-code-reader/raw/refs/heads/main/VO-CodeLookup-Windows-x64.zip)
-
 1. Download and extract the ZIP.
 2. Run `VO-配置查询.exe` (Chinese by default) or `VO-配置查询_English.exe` (English by default).
 3. Select **简体中文 / English** at the bottom to change language.
 4. Search a three-character code, a full VO code or description keywords. All distinct interpretations of a matching code are listed directly. Select entries to read the full text or copy them.
 5. The **GitHub project** button opens this repository. Only clicking that button opens the browser; lookup itself works entirely offline.
 
-This is a Windows desktop app and does not run directly on phones. Both executables support both languages and can be shared independently.
+This is a Windows desktop app and does not run directly on phones. The two executables differ only in their default language; either one can switch languages.
 
 ## Features and data
 
@@ -22,17 +20,13 @@ This is a Windows desktop app and does not run directly on phones. Both executab
 - Multiple interpretations retained. `S205A` and `205` both resolve to code `205`.
 - Chinese and English UI and descriptions; the current search is preserved when switching.
 - Pagination, full-description preview, multi-select copying, Ctrl+F and Esc shortcuts.
-- Every entry displays **Reference**. This display label does not imply manufacturer certification or manual verification of every entry.
+- The information provided for entries does not imply that every entry has been certified by the manufacturer or manually verified.
 
 Data was collected from public English code lists, translated and checked; translation discrepancies may remain. Existing English source wording is preferred; 63 supplemental descriptions were machine translated. Internal data retains provenance and translation records. Interpretations may relate to different models or years and should be checked against original references.
 
 ## Windows security prompts
 
-These executables are **not digitally signed**. After an Internet download, Microsoft Defender SmartScreen may show “Windows protected your PC” or an unrecognized-app warning. Windows 11 Smart App Control or managed-device policies may block execution. GitHub hosting, a ZIP archive and checksum files do not guarantee that these prompts disappear.
-
-Verify the repository URL and the hashes in `SHA256.txt`. A checksum verifies file integrity; it is not a digital signature or security certification. Disabling Windows protection is not recommended. The app does not request administrator privileges, connect to vehicles or modify vehicle configuration.
-
-[Microsoft: SmartScreen and application reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+These executables are **not digitally signed**. After an Internet download, Microsoft Defender SmartScreen may show “Windows protected your PC” or an unrecognized-app warning. Windows 11 Smart App Control or managed-device policies may also block execution.
 
 ## Source and build
 
